@@ -61,7 +61,7 @@ Returns the information about the current user that is logged in.
         "id": 1,
         "firstName": "John",
         "lastName": "Smith",
-        "email": "john.smith@gmail.com",
+        "email": "johnsmith@demo.com",
         "username": "JohnSmith"
         "profilePicture": "https://demo.com"
       }
@@ -97,8 +97,8 @@ information.
 
     ```json
     {
-      "credential": "john.smith@gmail.com",
-      "password": "secret password"
+      "credential": "johnsmith@demo.com",
+      "password": "password"
     }
     ```
 
@@ -114,7 +114,7 @@ information.
         "id": 1,
         "firstName": "John",
         "lastName": "Smith",
-        "email": "john.smith@gmail.com",
+        "email": "johnsmith@demo.com",
         "profilePicture": "https://demo.com"
         "username": "JohnSmith"
       }
