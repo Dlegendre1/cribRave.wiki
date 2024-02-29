@@ -1,6 +1,3 @@
-# Crib Rave
-Cribbage forum/multiplayer cribbage site
-
 ## USER AUTHENTICATION/AUTHORIZATION
 ### All endpoints that require authentication
 
