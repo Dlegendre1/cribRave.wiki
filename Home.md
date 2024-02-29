@@ -426,3 +426,522 @@ Creates and returns a new post.
       }
     }
     ```
+
+### Add an Image to a Post through postId
+
+Create and return a new image for a spot specified by id.
+
+* Require Authentication: true
+* Require proper authorization: Post must belong to the current user
+* Request
+
+  * Method: POST
+  * URL: /api/posts/:postId/images
+
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "url": "https://demo.com"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "url": "image url"
+    }
+    ```
+
+* Error response: Couldn't find a Post with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Post does not exist"
+    }
+    ```
+
+### Edit a Post
+
+Updates and returns an existing spot.
+
+* Require Authentication: true
+* Require proper authorization: Post must belong to the current user
+* Request
+
+  * Method: PUT
+  * URL: /api/posts/:postId
+
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "title": "Cribbage rules!",
+      "description": "Let's play some cribbage!",
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "title": "Cribbage rules!",
+      "description": "Let's play some cribbage!",
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-20 10:06:40"
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Bad Request",
+      "errors": {
+        "title": "Must include a title",
+        "description": "Must include a body of at least 10 characters"
+      }
+    }
+    ```
+
+* Error response: Couldn't find a Post with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Post doesn't exist"
+    }
+    ```
+
+### Delete a Post
+
+Deletes an existing post.
+
+* Require Authentication: true
+* Require proper authorization: Post must belong to the current user
+* Request
+
+  * Method: DELETE
+  * URL: /api/posts/:postId
+
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted"
+    }
+    ```
+
+* Error response: Couldn't find a Post with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Post couldn't be found"
+    }
+    ```
+
+## COMMENTS
+
+### Get all Comments of the current User
+
+Returns all the reviews written by the current user.
+
+* Require Authentication: true
+* Request
+
+  * Method: GET
+  * URL: /api/comments/current
+
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Comments": [
+        {
+          "id": 1,
+          "userId": 1,
+          "postId": 1,
+          "commentText": "I totally agree!",
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36" ,
+          "User": {
+            "id": 1,
+            "username": "JohnSmith"
+          },
+          "Post": {
+            "id": 2,
+            "userId": 2,
+            "title": "I hate cribbage",
+            "description": "Who else hates cribbage?"
+          },
+        }
+      ]
+    }
+    ```
+
+* Error response: No logged in user
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "No user is logged in"
+    }
+    ```
+
+### Get all Comments by a postId
+
+Returns all the Comments that belong to a Post through a specified id.
+
+* Require Authentication: false
+* Request
+
+  * Method: GET
+  * URL: /api/posts/:postId/comments
+
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Comments": [
+        {
+          "id": 1,
+          "userId": 1,
+          "postId": 1,
+          "commentText": "I totally agree!",
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36" ,
+          "User": {
+            "id": 1,
+            "username": "JohnSmith"
+          }
+        },
+        {
+          "id": 1,
+          "userId": 2,
+          "postId": 1,
+          "commentText": "I totally disagree!!",
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36" ,
+          "User": {
+            "id": 2,
+            "username": "crib-hater"
+          }
+        }
+      ]
+    }
+    ```
+
+* Error response: Couldn't find a Post with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Post doesn't exist"
+    }
+    ```
+
+### Create a Comment for a Post based on the Post's id
+
+Create and return a new comment for a post specified by id.
+
+* Require Authentication: true
+* Request
+
+  * Method: POST
+  * URL: /api/posts/:postId/comments/new
+
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "commentText": "This was an awesome spot!"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "postId": 1,
+      "commentText": "I totally agree!",
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-19 20:39:36"
+    }
+    ```
+
+* Error Response: Body validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Bad Request",
+      "errors": {
+        "commentText": "Must include a comment"
+      }
+    }
+    ```
+
+* Error response: Couldn't find a Post with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Post doesn't exist"
+    }
+    ```
+
+### Edit a Comment
+
+Update and return an existing comment.
+
+* Require Authentication: true
+* Require proper authorization: Comment must belong to the current user
+* Request
+
+  * Method: PUT
+  * URL: /api/comments/:commentId
+
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "commentText": "This was an awesome spot!"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "postId": 1,
+      "commentText": "I couldn't agree more!",
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-20 10:06:40"
+    }
+    ```
+
+* Error Response: Body validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Bad Request",
+      "errors": {
+        "commentText": "Review text is required"
+      }
+    }
+    ```
+
+* Error response: Couldn't find a Comment with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Comment doesn't exist"
+    }
+    ```
+### Delete a Comment
+
+Delete an existing comment.
+
+* Require Authentication: true
+* Require proper authorization: Review must belong to the current user
+* Request
+
+  * Method: DELETE
+  * URL: /api/comments/:commentId
+
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted"
+    }
+    ```
+
+* Error response: Couldn't find a Comment with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Comment doesn't exist"
+    }
+    ```
+
+### Add an Upvote to a Post based on the Post's id
+
+Add an upvote to a specified Post
+
+* Require Authentication: true
+* Request
+
+  * Method: POST
+  * URL: /api/:postId/upvote
+
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "isUpvote": true
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "postId": 1
+      "isUpvote": true,
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-19 20:39:36"
+    }
+    ```
+
+* Error response: Couldn't find a Post with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Post doesn't exist"
+    }
+    ```
+
+### Remove upvote
+
+Delete an existing upvote.
+
+* Require Authentication: true
+* Require proper authorization: Upvote must belong to the current user
+* Request
+
+  * Method: DELETE
+  * URL: /api/:postId/upvote
+
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully removed"
+    }
+    ```
+
+* Error response: Couldn't find the specified Post
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Post doesn't exist"
+    }
+    ```
