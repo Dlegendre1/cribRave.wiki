@@ -280,7 +280,7 @@ user's information.
       ]
     }
     ```
-### GET ALL USER POSTS
+### Get all Current User Posts
 
 Returns all posts that a user has made
 
